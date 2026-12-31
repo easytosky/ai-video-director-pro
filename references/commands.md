@@ -1,11 +1,13 @@
 # 使用本地总控
 
-助手自行执行。使用 Python 3.10+，不安装第三份 Doral 或 Nano。下文以 Windows PowerShell 为例。$root 指当前 ai-video-director-pro 安装目录。跨客户端优先使用当前技能旁的同级依赖，缺失时查公共库或 WorkBuddy 的技能目录。doctor 输出先 Doral 后 Nano 的实际脚本路径。依赖仍缺失时告知哪项功能无法运行。
+助手自行执行。使用 Python 3.10+，安装时用 install.py 测试两个固定版本。以下命令中的 Python 路径和版本按本机替换。下文以 Windows PowerShell 为例。$root 指当前 ai-video-director-pro 安装目录。使用与清单匹配的同级依赖，缺失或不匹配时使用随包副本。doctor 输出先 Doral 后 Nano 的实际脚本路径。依赖仍缺失时告知哪项功能无法运行。
 
 ~~~powershell
+[Console]::OutputEncoding=[Text.UTF8Encoding]::new($false)
+$env:PYTHONUTF8='1'
 $py=(Get-Command python3.12.exe).Source
 $ctl=Join-Path $root 'scripts\director.py'
-$paths=& $py $ctl doctor
+$paths=& $py -X utf8 $ctl doctor
 if ($LASTEXITCODE) {throw '依赖未就绪'}
 $doral,$nano=$paths
 ~~~

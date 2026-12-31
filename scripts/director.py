@@ -5,6 +5,7 @@ from pathlib import Path
 from uuid import uuid4
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 import release
+from dependencies import dep
 
 MODES={'short':'短视频','cinema':'电影大片','science':'科普纪录片','class':'教学课件'}
 CONTROLS={'auto':'全自动','staged':'分阶段确认','review':'仅审片'}
@@ -23,14 +24,8 @@ def sha(path):
     return h.hexdigest()
 def fingerprint(obj):
     return hashlib.sha256(json.dumps(obj,ensure_ascii=False,sort_keys=True).encode()).hexdigest()
-def dep(name,script):
-    for folder in (Path(__file__).resolve().parents[2],Path.home()/'.agents/skills',Path.home()/'.workbuddy/skills'):
-        root=folder/name
-        p=root/'scripts'/script
-        if (root/'SKILL.md').is_file() and p.is_file():return p
-    raise ValueError(f'找不到依赖 {name}/{script}，先检查本机共享中心')
 def run(p,*args,quiet=False):
-    return sp.run([sys.executable,'-X','utf8',str(p),*map(str,args)],stdout=sp.PIPE if quiet else None,encoding='utf8')
+    return sp.run([sys.executable,'-I','-B','-X','utf8',str(p),*map(str,args)],stdout=sp.PIPE if quiet else None,encoding='utf8')
 def need(p,*args):
     r=run(p,*args,quiet=True)
     check(r.returncode==0,'依赖执行失败 '+str(p))

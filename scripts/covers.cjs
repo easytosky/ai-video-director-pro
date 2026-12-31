@@ -1,21 +1,38 @@
 // Local typography and publication layout. Artwork is supplied separately.
 const fs = require('node:fs'), path = require('node:path'), os = require('node:os');
 const lookup = [process.env.DIRECTOR_PLAYWRIGHT,'playwright-core','playwright',
+    path.join(os.homedir(),'.ai-video-director','node_modules','playwright-core'),
     path.join(os.homedir(),'.workbuddy','binaries','python','envs','default','Lib','site-packages','playwright','driver','package')];
 let pw;
 for(const name of lookup.filter(Boolean)) {try {pw=require(name);if(pw.chromium) break;}catch{}}
 if(!pw?.chromium)throw Error('找不到 Playwright。请配置 DIRECTOR_PLAYWRIGHT 或安装本地 playwright-core。');
-const chrome = [process.env.DIRECTOR_BROWSER, 'C:/Program Files/Google/Chrome/Application/chrome.exe',
-    'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe','/usr/bin/chromium','/usr/bin/google-chrome',
-    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',pw.chromium.executablePath()].find(p=>p&&fs.existsSync(p));
-if (!chrome) throw Error('请通过 DIRECTOR_BROWSER 指定本机 Chrome 或 Edge');
+const browsers = process.env.DIRECTOR_BROWSER ? [process.env.DIRECTOR_BROWSER] : [ 'C:/Program Files/Google/Chrome/Application/chrome.exe',
+    'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
+    'C:/Program Files/Microsoft/Edge/Application/msedge.exe',
+    path.join(os.homedir(),'AppData/Local/Google/Chrome/Application/chrome.exe'),'/usr/bin/chromium','/usr/bin/google-chrome',
+    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome','/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge','/usr/bin/chromium-browser',pw.chromium.executablePath()].filter(p=>p&&fs.existsSync(p));
+if (!process.env.DIRECTOR_BROWSER) browsers.push(undefined); // Playwright's cached headless shell
+async function launch() {
+  const errors=[];
+  for (const exe of new Set(browsers)) {
+    const name=exe || 'Playwright Chromium';
+    try {
+      const browser=await pw.chromium.launch({executablePath:exe,headless:true,timeout:12000,
+        args:['--force-color-profile=srgb','--disable-background-networking']});
+      return {browser,name};
+    } catch (e) { errors.push(name+' · '+e.message.split('\n')[0].slice(0,140)); }
+  }
+  throw Error('请设置 DIRECTOR_BROWSER 指向可用浏览器。'+errors.join(' / '));
+}
 const [dir,output] = process.argv.slice(2);
 const load=p=>JSON.parse(fs.readFileSync(p,'utf8').replace(/^\uFEFF/,''));
-const cfg=load(path.join(dir,'release.json')),spec=load(path.join(output,'sizes.json'));
+
 const uri=(p)=>'data:image/'+(path.extname(p).toLowerCase()==='.png'?'png':'jpeg')+';base64,'+fs.readFileSync(p).toString('base64');
 async function main(){
-  const browser=await pw.chromium.launch({executablePath:chrome,headless:true,args:['--force-color-profile=srgb','--disable-background-networking']});
+  const {browser,name}=await launch();
   try {
+    if (dir==='--check') { console.log('Playwright / '+browser.version()+' · '+name); return; }
+    const cfg=load(path.join(dir,'release.json')),spec=load(path.join(output,'sizes.json'));
     const page=await browser.newPage({deviceScaleFactor:1});
     await page.route(/^https?:/,r=>r.abort());
     const fonts=process.env.WINDIR||'C:/Windows';

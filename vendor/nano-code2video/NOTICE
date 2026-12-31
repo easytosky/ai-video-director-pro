@@ -1,0 +1,8 @@
+Nano Code2Video skill
+Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+Upstream: https://github.com/NVlabs/nanolize/tree/8e7d3a89d32c5876847bc0dd93efb474f0e287f9/nano-code2video/skill
+License: Apache-2.0 (see LICENSE).
+Local modifications for AI 视频导演 Pro: new skill instructions, original skill
+body adapted as references/lightweight.md, Blender instructions extended,
+local production, review, portable tool detection and scripts/studio.py added.
+Only the skill is included, without the upstream harness or motion capture data.

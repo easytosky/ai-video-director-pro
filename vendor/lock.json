@@ -1,0 +1,52 @@
+{
+  "version": "1.2.0",
+  "previous": {
+    "agents/openai.yaml": "557feebc489a94371aa22529c03356c77696a4e3962731fcbcb86684646bf335",
+    "references/commands.md": "750f866d15fb20e0d9c058225aa1d55cae5ff9d4a15dd3aff1c343f4ebbbe0be",
+    "references/criteria.md": "ee00c4a06b06e407b973dc8171ebfcf9802b62e1a23bb21b1a87a7960768d39d",
+    "references/release.md": "c179d7ff6532559e52995837e5ccfdb7b6dc2445ece24c7db9d4e0c5b1c99ad1",
+    "scripts/covers.cjs": "6ee1994a2ef7039850aee8142d9cdfd2dc96a754a159651e3d7d45f1a0b2addf",
+    "scripts/director.py": "553f642d52bb9b50efdddf125f5144358e168d562c5755b8f967c7e7946251ca",
+    "scripts/release.py": "b93df71d22fc04312894b95fc1ab7675583c1f2f003f3f30e8db35ed797737bb",
+    "SKILL.md": "06bc3ce11407ce8d41ed1b43095d67f8e29b92c38d06fa13cf3ef2782b1d5930"
+  },
+  "skills": {
+    "doral-addictive-storytelling": {
+      "version": "a5f82063d45b776b0df81d5f0bb5f6c792e3d87a",
+      "files": {
+        "LICENSE": "cfb593fabc5e7c31096d75bd536ac1e7449a8b28ad5b550225fa8266cd7d3ec5",
+        "README.en.md": "a2648316f26f8fad54bb746a94fcee3a17f5b8012541b46ea9bd482ef907e9b2",
+        "README.md": "8e023f4d98f8c3a0ef1b37a844440567ac2f59da227624a019fdaebc83dc03d5",
+        "references/before-after-examples.md": "37d70e7f87ebc73da59682d496c4cfe2a3af24fb994dd5cb57d2f7bde20b77bf",
+        "references/checklist.md": "1d5d18c5ffb147ebb260005f71d196487cb46daa81d6897b294d5c961c10083c",
+        "references/formats-and-hooks.md": "4c17c9c3184ae98af9cc2e0c019649d4b9a2da1965cdd27b0b8a9c005d077d52",
+        "scripts/script_audit.py": "bc2b75240b7744ab78e5be056554365845805b5f2c603dd734930c404ae56f6c",
+        "SKILL.md": "8e285bd1d925a86675f9ef4108d4c1ab34c8e5bc7224095b59253967520747dc"
+      }
+    },
+    "nano-code2video": {
+      "version": "local-1.0-portable.1",
+      "files": {
+        "assets/capture.cjs": "34292a50d5aba848663ea369d5b355f8a2f725d0c2ac47d282436511878455d5",
+        "LICENSE": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+        "NOTICE": "a53b06882b4991d25ddb77a03712b9fb4819813dd5512f883ac39f6f3bd64acc",
+        "references/audio.md": "1eb4c5231114b71b96efa40f8861d08d03cbd2e7e8cdd6ea7b9085134afa4ae8",
+        "references/blender.md": "778721559cb5d114ef9732bab21ec675e5ab1b45838c7d993b30e4ac61ce50ba",
+        "references/cpp.md": "416ed12cc1cd8d574d10b46b6560017c766a79ac17170c536450a86b6c590138",
+        "references/lightweight.md": "9c777d02f4e406412fa31fe0e4976cee7ab7d8a8463466639794d5fbf67e364c",
+        "references/local-tools.md": "bbc239a7c829c63e8326deed9dbee0ee5a0c8abd1fb8f136bc07a6b5fa5482e5",
+        "references/moderngl.md": "dc5b8d031e93ee5af9c1fe05e343d32a5dbad92965f943fd13f23a5c3a425cee",
+        "references/python2d.md": "f296f3557d79e9beb55b1a038755707534ee92b22a05feef2c3067b57eef5f26",
+        "references/review.md": "08edf33948ac009dfbf1f39fdb3e67dee256363266fe2cf0cdd8f4dac30aa83c",
+        "references/studio.md": "fd1a3626c7c46ba4116711ac60d4534caca9866d79b98dbcdd67348e0ce9be61",
+        "references/threejs.md": "78ec2d2e71212bb1a322449a350e8a1f05a05373f89712b6b6a4a5ed42147094",
+        "scripts/studio.py": "09508acc2f43b1f354b97db526fbfb37eee04fa1a520eedec56ce4f3d2fddbf9",
+        "SKILL.md": "ceeff68ad244ba6f6206b91d714fa13ea25e11f563775228bf797556ff30a349"
+      }
+    }
+  },
+  "optional_previous": {
+    ".gitignore": "9802457594273f3457e75d4a5456314354a67941c6133377f0887cb7f356c19f",
+    "README.md": "3b5d95aeb94070fcf516e5e1f09187cadd7750856affe169a3e5428ee13cdc19"
+  }
+}
