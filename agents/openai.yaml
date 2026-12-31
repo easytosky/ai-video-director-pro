@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI 视频导演 Pro"
+  short_description: "制作和审查视频，随片生成抖音与小红书横竖封面、标题和简介"
+  default_prompt: "使用 $ai-video-director-pro 制作一部科普动画，按十三项标准审片返修，并交付双平台封面和文案。"
